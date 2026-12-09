@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime and editor files
+*.log
+*.tmp
+*.swp
+.DS_Store
+.idea/
+.vscode/
+.agents/
+.codex/
+
+# Render/local deployment output
+.render/
+coverage/

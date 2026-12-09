@@ -1,0 +1,21 @@
+{
+  "name": "poetrem-backend",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  },
+  "version": "1.0.0",
+  "description": "Poetrem is a small Express app for publishing and sharing poems.",
+  "main": "server.js",
+  "devDependencies": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

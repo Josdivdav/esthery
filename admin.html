@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Poetrem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner admin-header-inner">
+            <a href="admin.html" class="brand" aria-label="Poetrem Admin">
+                <span class="brand-mark">P</span>
+                <span class="brand-text">
+                    <strong>Poetrem</strong>
+                    <small>Admin Studio</small>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-ghost">Viewer Page</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-shell">
+        <div class="admin-grid">
+            <section class="admin-panel" aria-labelledby="publish-heading">
+                <div class="panel-header">
+                    <div>
+                        <h1 id="publish-heading">Post a New Poem</h1>
+                        <p class="panel-subtitle">Publish a poem and generate a direct shareable link for readers.</p>
+                    </div>
+                </div>
+
+                <form id="admin-poem-form" class="admin-form">
+                    <div class="form-row">
+                        <label for="poem-title-input">Poem Title</label>
+                        <input
+                            id="poem-title-input"
+                            type="text"
+                            required
+                            maxlength="140"
+                            placeholder="e.g. Midnight Notes on Cedar Street"
+                        >
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div>
+                            <label for="poem-author-input">Author Name</label>
+                            <input
+                                id="poem-author-input"
+                                type="text"
+                                required
+                                maxlength="60"
+                                value="Esther Ishaku"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="poem-role-input">Author Role</label>
+                            <input
+                                readonly
+                                id="poem-role-input"
+                                type="text"
+                                maxlength="40"
+                                value="Poet · Admin"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="poem-readtime-input">Read Time</label>
+                            <input
+                                id="poem-readtime-input"
+                                type="text"
+                                maxlength="24"
+                                value="2 min read"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Title Banner Gradient</label>
+                        <div id="gradient-picker" class="gradient-picker" role="radiogroup" aria-label="Title banner gradient"></div>
+                        <input id="poem-gradient-input" type="hidden" value="linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 60%, #e2e8f0 100%)">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="poem-stanzas-input">Poem Stanzas</label>
+                        <textarea
+                            id="poem-stanzas-input"
+                            rows="9"
+                            required
+                            placeholder="Write your poem here.&#10;Line breaks stay intact inside each stanza.&#10;&#10;Leave a blank line to start a new stanza."
+                        ></textarea>
+                        <small class="field-hint">Separate stanzas with a blank line. Line breaks within a stanza are preserved.</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" id="clear-form-btn" class="btn btn-ghost">Clear</button>
+                        <button type="submit" class="btn btn-primary">Publish Poem</button>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="admin-panel" aria-labelledby="published-heading">
+                <div class="panel-header">
+                    <div>
+                        <h2 id="published-heading">Published Poems</h2>
+                        <p class="panel-subtitle">Copy a link to share a specific poem with viewers.</p>
+                    </div>
+                </div>
+
+                <div id="published-poems-list" class="published-list">
+                    <div class="loading-state">Loading poems...</div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Poetrem Admin · Connected to backend API (<code>data/poems.json</code>).</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

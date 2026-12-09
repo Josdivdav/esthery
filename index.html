@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poetrem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="?" class="brand" aria-label="Poetrem">
+                <span class="brand-mark">P</span>
+                <span class="brand-text">
+                    <strong>Poetrem</strong>
+                    <small>Shared Poem</small>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <button id="copy-link-btn" class="btn btn-primary" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    <span>Copy Share Link</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <div id="demo-links-bar" class="demo-links-bar" hidden>
+            <span class="demo-label">Published poems (hidden when viewing a direct <code>?poem=</code> link):</span>
+            <div id="demo-links-list" class="demo-links-list"></div>
+        </div>
+
+        <section id="poem-container" class="poem-container" aria-live="polite">
+            <div class="loading-state">Loading poem...</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Poetrem · No login required to read, like, or comment</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

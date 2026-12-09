@@ -1,0 +1,54 @@
+{
+  "poems": [
+    {
+      "id": "sfsdxzccdsxzd",
+      "title": "sfsdxzccdsxzd",
+      "collection": "Verse",
+      "author": {
+        "name": "Esther Ishaku",
+        "role": "Poet · Admin",
+        "initials": "EI",
+        "avatarColor": "#7c3aed"
+      },
+      "publishedAt": "2026-12-09T09:19:57.036Z",
+      "readTime": "1 min read",
+      "coverGradient": "linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 60%, #e2e8f0 100%)",
+      "stanzas": [
+        "kzmxla,"
+      ],
+      "likes": 0,
+      "shares": 0,
+      "comments": []
+    },
+    {
+      "id": "sasq",
+      "title": "sasq",
+      "collection": "Verse",
+      "author": {
+        "name": "Esther Ishaku",
+        "role": "Poet · Admin",
+        "initials": "EI",
+        "avatarColor": "#7c3aed"
+      },
+      "publishedAt": "2026-12-09T09:08:14.805Z",
+      "readTime": "1 min read",
+      "coverGradient": "linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 60%, #e2e8f0 100%)",
+      "stanzas": [
+        "eaed"
+      ],
+      "likes": 0,
+      "shares": 0,
+      "comments": [
+        {
+          "id": "cmt_1796807890495_m3e2",
+          "authorName": "Anonymous Reader",
+          "initials": "AR",
+          "avatarColor": "#4f46e5",
+          "text": "mmm",
+          "createdAt": "2026-12-09T09:18:10.496Z",
+          "likes": 0
+        }
+      ]
+    }
+  ]
+}
