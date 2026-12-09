@@ -7,6 +7,7 @@ const fs = require('fs/promises');
 const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 const ADMIN_KEY = String(process.env.ADMIN_KEY || (IS_PRODUCTION ? '' : 'local-admin-key')).trim();
 const ROOT_DIR = __dirname;
@@ -24,8 +25,12 @@ const AVATAR_COLORS = ['#0f766e', '#7c3aed', '#b45309', '#2563eb', '#e11d48', '#
 const DEFAULT_GRADIENT = 'linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 60%, #e2e8f0 100%)';
 
 const app = express();
+
+// Basic Express application setup
+app.disable('x-powered-by');
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 
 // Serve only the public frontend files without exposing server code or data/
 app.get(Array.from(PUBLIC_FILES.keys()), (req, res) => {
@@ -394,6 +399,16 @@ app.delete('/api/admin/poems/:id', requireAdmin, async (req, res) => {
     return res.json({ deletedId: req.params.id });
 });
 
+// Keep API clients from receiving an HTML response for an unknown endpoint.
+app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Route not found' });
+});
+
+// Catch-all for unknown frontend routes.
+app.use((_req, res) => {
+    res.status(404).send('Not found');
+});
+
 // Error handler
 app.use((err, _req, res, _next) => {
     console.error('Server error:', err);
@@ -403,10 +418,29 @@ app.use((err, _req, res, _next) => {
     return res.status(500).json({ error: 'Internal server error' });
 });
 
-if (require.main === module) {
-    app.listen(PORT, () => {
-        console.log(`Poetrem backend running at http://localhost:${PORT}`);
+function startServer() {
+    const server = app.listen(PORT, HOST, () => {
+        console.log(`Poetrem backend running at http://${HOST}:${PORT}`);
     });
+
+    const shutdown = (signal) => {
+        console.log(`${signal} received. Shutting down gracefully...`);
+        server.close((error) => {
+            if (error) {
+                console.error('Error while shutting down:', error);
+                process.exitCode = 1;
+            }
+        });
+    };
+
+    process.once('SIGINT', () => shutdown('SIGINT'));
+    process.once('SIGTERM', () => shutdown('SIGTERM'));
+
+    return server;
+}
+
+if (require.main === module) {
+    startServer();
 }
 
 module.exports = { app, DB_PATH };
